@@ -17,7 +17,7 @@ esphome:
       - ArduinoJson
       - m5stack/M5Unified@0.2.14
       - m5stack/M5Dial@1.0.3
-      - m5stack/M5GFX@0.2.20
+      - m5stack/M5GFX@0.2.28
 
 external_components:
   - source:

@@ -1,60 +1,21 @@
-# PlatformIO pre-script: M5Unified 0.3.1 + ESP-IDF 6.1 / libstdc++
-# <cmath> #undefs bare isfinite; Power_Class.inl must use std::isfinite.
+# PlatformIO pre-script wrapper (ignored by native ESP-IDF toolchain).
 Import("env")  # pylint: disable=undefined-variable
 
 from pathlib import Path
+import sys
 
-_NEEDLE = "    if (isfinite(f))"
-_REPL = "    if (std::isfinite(f))"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from patch_m5unified_isfinite import (  # noqa: E402
+    patch_m5unified_isfinite,
+    roots_from_pio_env,
+)
 
-
-def _candidate_roots():
-    roots = []
-    for key in ("PROJECT_LIBDEPS_DIR", "PROJECT_DIR", "PROJECT_PACKAGES_DIR"):
-        value = env.get(key)  # pylint: disable=undefined-variable
-        if value:
-            roots.append(Path(value))
-    project = Path(env["PROJECT_DIR"]).resolve()  # pylint: disable=undefined-variable
-    roots.extend([project, project.parent, project.parent.parent])
-    for root in list(roots):
-        roots.append(root / "pio_components")
-        roots.append(root / ".esphome" / "pio_components")
-    # unique, existing only
-    seen = set()
-    out = []
-    for root in roots:
-        try:
-            resolved = root.resolve()
-        except OSError:
-            continue
-        if resolved in seen or not resolved.is_dir():
-            continue
-        seen.add(resolved)
-        out.append(resolved)
-    return out
+_LOG = "[shys_m5_dial]"
 
 
-def patch_m5unified_isfinite(*_args, **_kwargs):
-    patched = False
-    for root in _candidate_roots():
-        for path in root.rglob("Power_Class.inl"):
-            if "M5Unified" not in path.as_posix():
-                continue
-            text = path.read_text(encoding="utf-8", errors="replace")
-            if _NEEDLE not in text:
-                if _REPL in text:
-                    print(f"[shys_m5_dial] isfinite already patched: {path}")
-                    patched = True
-                continue
-            path.write_text(text.replace(_NEEDLE, _REPL, 1), encoding="utf-8")
-            print(f"[shys_m5_dial] patched std::isfinite in {path}")
-            patched = True
-    if not patched:
-        print(
-            "[shys_m5_dial] Power_Class.inl not found yet "
-            "(ok if lib install is still pending)"
-        )
+def _run(*_args, **_kwargs):
+    patch_m5unified_isfinite(roots_from_pio_env(env), log_prefix=_LOG)  # noqa: F821
 
 
-patch_m5unified_isfinite()
-env.AddPreAction("buildprog", patch_m5unified_isfinite)  # pylint: disable=undefined-variable
+_run()
+env.AddPreAction("buildprog", _run)  # pylint: disable=undefined-variable

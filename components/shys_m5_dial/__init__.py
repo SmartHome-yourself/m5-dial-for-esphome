@@ -308,6 +308,11 @@ async def to_code(config):
         pass
 
     # Registry M5Unified@0.3.1 + in-repo isfinite patch (no SHYS M5Unified fork).
+    # PlatformIO: extra_scripts. Native ESP-IDF: copy_files hook + CMake patch
+    # (extra_scripts are ignored under native IDF).
+    from .patch_m5unified_isfinite import install_native_hooks
+
+    install_native_hooks(log_prefix="[shys_m5_dial]")
     patch_script = Path(__file__).resolve().parent / "pio_patch_m5unified_isfinite.py"
     cg.add_platformio_option("extra_scripts", [f"pre:{patch_script}"])
 

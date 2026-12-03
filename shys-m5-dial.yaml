@@ -69,3 +69,12 @@ wifi:
 
 #improv_serial:
 captive_portal:
+
+# SCH-328: Component instantiieren, sonst läuft to_code()/install_native_hooks() nicht
+time:
+  - platform: homeassistant
+    id: ha_time
+
+shys_m5_dial:
+  time_component: ha_time
+

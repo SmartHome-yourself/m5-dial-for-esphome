@@ -299,7 +299,9 @@ async def to_code(config):
     try:
         from esphome.components.esp32 import include_builtin_idf_component
 
-        # M5GFX@0.2.20 (Bus_EPD) needs esp_lcd; required for ESPHome 2026.2+ (see shys-m5-dial.yaml).
+        # M5GFX@0.3.1 (Bus_EPD) needs esp_lcd; Bus_Parallel8 needs driver.
+        # Required for ESPHome 2026.2+ / IDF 6.1 (see shys-m5-dial.yaml).
+        include_builtin_idf_component("driver")
         include_builtin_idf_component("esp_lcd")
     except ImportError:
         pass

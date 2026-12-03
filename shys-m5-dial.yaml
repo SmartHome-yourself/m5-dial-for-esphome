@@ -15,9 +15,10 @@ esphome:
       - Wire
       - EEPROM
       - ArduinoJson
-      - m5stack/M5Unified@0.2.14
+      # M5Unified 0.3.1 + std::isfinite patch for ESP-IDF 6.1 / libstdc++ (SCH-325)
+      - https://github.com/SmartHome-yourself/M5Unified.git#fix/isfinite-idf61
       - m5stack/M5Dial@1.0.3
-      - m5stack/M5GFX@0.2.20
+      - m5stack/M5GFX@0.3.1
 
 external_components:
   - source:
@@ -36,6 +37,7 @@ esp32:
     type: arduino
     advanced:
       include_builtin_idf_components:
+        - driver
         - esp_lcd
   flash_size: 8MB
 

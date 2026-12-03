@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import esphome.codegen as cg
 import esphome.config_validation as cv
@@ -305,6 +306,10 @@ async def to_code(config):
         include_builtin_idf_component("esp_lcd")
     except ImportError:
         pass
+
+    # Registry M5Unified@0.3.1 + in-repo isfinite patch (no SHYS M5Unified fork).
+    patch_script = Path(__file__).resolve().parent / "pio_patch_m5unified_isfinite.py"
+    cg.add_platformio_option("extra_scripts", [f"pre:{patch_script}"])
 
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)

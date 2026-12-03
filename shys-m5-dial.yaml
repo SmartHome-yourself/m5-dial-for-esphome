@@ -15,8 +15,8 @@ esphome:
       - Wire
       - EEPROM
       - ArduinoJson
-      # M5Unified 0.3.1 + std::isfinite patch for ESP-IDF 6.1 / libstdc++ (SCH-325)
-      - https://github.com/SmartHome-yourself/M5Unified.git#fix/isfinite-idf61
+      # M5Unified 0.3.1; isfinite-Fix via components/shys_m5_dial/pio_patch_m5unified_isfinite.py
+      - m5stack/M5Unified@0.3.1
       - m5stack/M5Dial@1.0.3
       - m5stack/M5GFX@0.3.1
 

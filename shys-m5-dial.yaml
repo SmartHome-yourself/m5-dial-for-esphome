@@ -15,9 +15,10 @@ esphome:
       - Wire
       - EEPROM
       - ArduinoJson
-      - m5stack/M5Unified@0.2.14
+      # M5Unified 0.3.1; isfinite-Fix via components/shys_m5_dial/pio_patch_m5unified_isfinite.py
+      - m5stack/M5Unified@0.3.1
       - m5stack/M5Dial@1.0.3
-      - m5stack/M5GFX@0.2.20
+      - m5stack/M5GFX@0.3.1
 
 external_components:
   - source:
@@ -36,6 +37,7 @@ esp32:
     type: arduino
     advanced:
       include_builtin_idf_components:
+        - driver
         - esp_lcd
   flash_size: 8MB
 

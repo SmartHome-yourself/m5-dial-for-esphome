@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import esphome.codegen as cg
 import esphome.config_validation as cv
@@ -299,10 +300,16 @@ async def to_code(config):
     try:
         from esphome.components.esp32 import include_builtin_idf_component
 
-        # M5GFX@0.2.20 (Bus_EPD) needs esp_lcd; required for ESPHome 2026.2+ (see shys-m5-dial.yaml).
+        # M5GFX@0.3.1 (Bus_EPD) needs esp_lcd; Bus_Parallel8 needs driver.
+        # Required for ESPHome 2026.2+ / IDF 6.1 (see shys-m5-dial.yaml).
+        include_builtin_idf_component("driver")
         include_builtin_idf_component("esp_lcd")
     except ImportError:
         pass
+
+    # Registry M5Unified@0.3.1 + in-repo isfinite patch (no SHYS M5Unified fork).
+    patch_script = Path(__file__).resolve().parent / "pio_patch_m5unified_isfinite.py"
+    cg.add_platformio_option("extra_scripts", [f"pre:{patch_script}"])
 
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)

@@ -15,10 +15,12 @@ esphome:
       - Wire
       - EEPROM
       - ArduinoJson
+      # Bare registry names (M5Unified/M5GFX[/M5Dial]) match vendor library.json deps;
+      # owner/name form duplicates nodes under ESPHome native IDF (SCH-366).
       # M5Unified 0.3.1; isfinite-Fix via patch_m5unified_isfinite (PIO + native IDF)
-      - m5stack/M5Unified@0.3.1
-      - m5stack/M5Dial@1.0.3
-      - m5stack/M5GFX@0.3.1
+      - M5Unified@0.3.1
+      - M5Dial@1.0.3
+      - M5GFX@0.3.1
 
 external_components:
   - source:
